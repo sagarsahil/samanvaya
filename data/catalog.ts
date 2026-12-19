@@ -1,0 +1,73 @@
+import { glossary } from "@/data/glossary";
+import { ideas, ideaBySlug } from "@/data/ideas";
+import { texts, textBySlug } from "@/data/texts";
+import { timeline } from "@/data/timeline";
+import type { SearchRecord } from "@/lib/types";
+
+export { glossary, ideas, texts, timeline, ideaBySlug, textBySlug };
+
+export function getText(slug: string) {
+  return textBySlug[slug];
+}
+
+export function getIdea(slug: string) {
+  return ideaBySlug[slug];
+}
+
+export const searchIndex: SearchRecord[] = [
+  ...texts.map((text) => ({
+    id: `text-${text.slug}`,
+    title: text.title,
+    kind: "text" as const,
+    href: `/texts/${text.slug}/`,
+    excerpt: text.summary,
+    haystack: [
+      text.title,
+      text.sanskrit,
+      text.iast,
+      text.summary,
+      text.era,
+      ...text.body,
+      ...text.asks,
+      ...text.later,
+    ]
+      .join(" ")
+      .toLowerCase(),
+  })),
+  ...ideas.map((idea) => ({
+    id: `idea-${idea.slug}`,
+    title: idea.title,
+    kind: "idea" as const,
+    href: `/ideas/${idea.slug}/`,
+    excerpt: idea.summary,
+    haystack: [idea.title, idea.sanskrit, idea.iast, idea.summary, ...idea.body]
+      .join(" ")
+      .toLowerCase(),
+  })),
+  ...glossary.map((entry) => ({
+    id: `glossary-${entry.slug}`,
+    title: entry.term,
+    kind: "glossary" as const,
+    href: `/glossary/#${entry.slug}`,
+    excerpt: entry.meaning,
+    haystack: [entry.term, entry.sanskrit, entry.iast, entry.meaning]
+      .join(" ")
+      .toLowerCase(),
+  })),
+  ...timeline.map((event) => ({
+    id: `timeline-${event.id}`,
+    title: event.title,
+    kind: "timeline" as const,
+    href: `/timeline/#${event.id}`,
+    excerpt: event.summary,
+    haystack: [event.title, event.era, event.summary].join(" ").toLowerCase(),
+  })),
+];
+
+export function searchCatalog(query: string, limit = 20) {
+  const needle = query.trim().toLowerCase();
+  if (!needle) return [];
+  return searchIndex
+    .filter((record) => record.haystack.includes(needle) || record.title.toLowerCase().includes(needle))
+    .slice(0, limit);
+}

@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f6f0e6;
+  --paper-raised: #fffaf3;
+  --ink: #1c1915;
+  --ink-soft: #5c5348;
+  --line: #e2d6c4;
+  --saffron: #c45c26;
+  --saffron-deep: #8d3d14;
+  --indigo: #1e2433;
+  --indigo-soft: #2c3548;
+  --gold: #b08948;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-saffron: var(--saffron);
+  --color-saffron-deep: var(--saffron-deep);
+  --color-indigo: var(--indigo);
+  --color-indigo-soft: var(--indigo-soft);
+  --color-gold: var(--gold);
+  --font-sans: var(--font-source-sans);
+  --font-serif: var(--font-fraunces);
+  --font-devanagari: var(--font-noto-devanagari);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(196, 92, 38, 0.08), transparent 50%),
+    radial-gradient(900px 400px at 100% 0%, rgba(30, 36, 51, 0.06), transparent 46%),
+    var(--paper);
+  color: var(--ink);
+  font-family: var(--font-source-sans), "Source Sans 3", sans-serif;
+}
+
+::selection {
+  background: rgba(196, 92, 38, 0.22);
+}
+
+.font-serif {
+  font-family: var(--font-fraunces), Fraunces, serif;
+}
+
+.font-devanagari {
+  font-family: var(--font-noto-devanagari), "Noto Serif Devanagari", serif;
+}
+
+.measure {
+  max-width: 42rem;
+}
