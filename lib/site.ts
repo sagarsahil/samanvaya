@@ -1,5 +1,6 @@
 export const siteName = "Samanvaya";
-export const siteTagline = "Indian thought, connected across centuries.";
+export const siteHeaderTagline = "Indian Philosophy, connected";
+export const siteTagline = "Indian Philosophy, connected across centuries.";
 export const siteDescription =
   "An English-first guide to the Vedas, Upanishads, epics, Gita, Puranas, and darshanas, showing how these writings speak to one another across time.";
 
@@ -9,9 +10,10 @@ export const gitaVerseUrl = "https://www.gitaverseofday.com";
 
 export const navItems = [
   { href: "/", label: "Start" },
-  { href: "/timeline/", label: "Timeline" },
+  { href: "/map/", label: "Map" },
+  { href: "/journeys/", label: "Journeys" },
   { href: "/texts/", label: "Texts" },
-  { href: "/ideas/", label: "Ideas" },
+  { href: "/timeline/", label: "Timeline" },
   { href: "/glossary/", label: "Glossary" },
   { href: "/about/", label: "About" },
 ] as const;

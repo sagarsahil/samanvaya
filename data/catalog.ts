@@ -37,10 +37,10 @@ export const searchIndex: SearchRecord[] = [
   ...ideas.map((idea) => ({
     id: `idea-${idea.slug}`,
     title: idea.title,
-    kind: "idea" as const,
-    href: `/ideas/${idea.slug}/`,
+    kind: "journey" as const,
+    href: `/journeys/${idea.slug}/`,
     excerpt: idea.summary,
-    haystack: [idea.title, idea.sanskrit, idea.iast, idea.summary, ...idea.body]
+    haystack: [idea.title, idea.sanskrit, idea.iast, idea.summary, ...idea.body, "journey"]
       .join(" ")
       .toLowerCase(),
   })),

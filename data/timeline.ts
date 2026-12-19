@@ -15,7 +15,7 @@ export const timeline: TimelineEvent[] = [
     era: "c. 1200–900 BCE",
     title: "The other Vedas and ritual science",
     summary:
-      "Yajurveda, Samaveda, and Atharvaveda widen the canon into procedure, chant, and household life.",
+      "Yajurveda, Samaveda, and Atharvaveda widen the Vedic collection into procedure, chant, and household life.",
     textSlugs: ["yajurveda", "samaveda", "atharvaveda"],
     ideaSlugs: ["yajna-jnana-bhakti", "karma-rebirth"],
   },
@@ -87,7 +87,7 @@ export const timeline: TimelineEvent[] = [
     era: "c. 8th–13th century CE",
     title: "Vedanta commentators",
     summary:
-      "Shankara, Ramanuja, Madhva, and others write the great commentaries. One canon, several harmonies.",
+      "Shankara, Ramanuja, Madhva, and others write the great commentaries. Shared texts, several harmonies.",
     textSlugs: ["vedanta", "upanishads", "bhagavad-gita"],
     ideaSlugs: ["atman-brahman", "bhakti", "moksha"],
   },

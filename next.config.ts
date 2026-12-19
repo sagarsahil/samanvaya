@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   basePath: isGithubPages ? "/samanvaya" : "",
+  env: {
+    NEXT_PUBLIC_BASE_PATH: isGithubPages ? "/samanvaya" : "",
+  },
 };
 
 export default nextConfig;

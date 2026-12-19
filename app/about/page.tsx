@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { imageCredits } from "@/data/images";
 import { gitaVerseUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -11,8 +12,8 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
-      <p className="text-sm uppercase tracking-[0.18em] text-saffron-deep">How to read this</p>
-      <h1 className="mt-3 font-serif text-5xl">About</h1>
+      <p className="kicker">How to read this</p>
+      <h1 className="mt-3 font-serif text-5xl heading-page">About</h1>
       <div className="mt-8 space-y-5 text-lg leading-8">
         <p>
           Samanvaya is a learning map of Indian philosophical writings. It is meant for curious
@@ -20,10 +21,17 @@ export default function AboutPage() {
           visible, but the teaching voice is English.
         </p>
         <p>
-          The first release is a curated canon, not a verse-by-verse encyclopedia. It covers the
-          four Vedas, the inner Vedic layers, the principal Upanishads, the epics, the Gita,
-          representative Puranas, the six darshanas, and related schools such as Buddhism, Jain
-          philosophy, and Charvaka.
+          The first release is a curated set of writings, not a verse-by-verse encyclopedia. It
+          covers the four Vedas, the inner Vedic layers, the principal Upanishads, the epics, the
+          Gita, representative Puranas, the six darshanas, and related schools such as Buddhism,
+          Jain philosophy, and Charvaka.
+        </p>
+        <p>
+          <span className="font-devanagari text-xl">श्रुति</span> Shruti is what was heard: the Vedas
+          and their inner layers, including the Upanishads.{" "}
+          <span className="font-devanagari text-xl">स्मृति</span> Smriti is what was remembered:
+          epics, Gita, Puranas, and later teaching that interprets the older root. Later texts rarely
+          erase earlier ones. They argue, retell, and harmonize.
         </p>
         <p>
           Dates on this site are approximate scholarly ranges. Traditional accounts often speak
@@ -46,17 +54,45 @@ export default function AboutPage() {
           <a href={gitaVerseUrl} className="text-saffron-deep underline">
             Gita Verse of the Day
           </a>
-          . To begin here, walk the{" "}
+          . To begin here, open the{" "}
+          <Link href="/map/" className="text-indigo underline">
+            knowledge graph
+          </Link>
+          , take a{" "}
+          <Link href="/journeys/" className="text-teal underline">
+            journey
+          </Link>
+          , walk the{" "}
           <Link href="/timeline/" className="text-saffron-deep underline">
             timeline
-          </Link>{" "}
-          or open{" "}
+          </Link>
+          , or read{" "}
           <Link href="/texts/upanishads/" className="text-saffron-deep underline">
             the Upanishads
           </Link>
           .
         </p>
       </div>
+
+      <section className="card mt-12 bg-mist p-6">
+        <h2 className="font-serif text-3xl heading-section">Photograph credits</h2>
+        <p className="mt-3 text-ink-soft">
+          Background photographs come from Wikimedia Commons. Public-domain images are used as
+          such. Creative Commons images are used with attribution, and the license is named
+          beside each credit.
+        </p>
+        <ul className="mt-5 space-y-3 text-sm text-ink-soft">
+          {imageCredits.map((image) => (
+            <li key={image.src}>
+              <a href={image.source} className="text-saffron-deep underline">
+                {image.alt}
+              </a>
+              {" · "}
+              {image.credit} · {image.license}
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }

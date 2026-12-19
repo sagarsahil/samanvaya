@@ -8,7 +8,7 @@ import { searchCatalog } from "@/data/catalog";
 
 const kindLabel = {
   text: "Text",
-  idea: "Idea",
+  journey: "Journey",
   glossary: "Glossary",
   timeline: "Timeline",
 } as const;
@@ -37,11 +37,11 @@ export function SearchResults() {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Try dharma, Gita, moksha, or Upanishad"
-          className="w-full rounded-2xl border border-line bg-paper-raised px-4 py-3 outline-none ring-saffron/30 focus:ring-4"
+          className="w-full rounded-md border border-line bg-white px-4 py-3 outline-none ring-saffron/30 focus:ring-4"
         />
         <button
           type="submit"
-          className="rounded-2xl bg-saffron px-5 py-3 text-sm font-medium text-white hover:bg-saffron-deep"
+          className="btn bg-saffron text-white hover:bg-saffron-deep"
         >
           Search
         </button>
@@ -60,12 +60,12 @@ export function SearchResults() {
           <li key={result.id}>
             <Link
               href={result.href}
-              className="block rounded-3xl border border-line bg-paper-raised p-5 transition hover:border-saffron"
+              className="card block p-5 transition hover:border-saffron"
             >
-              <p className="text-xs uppercase tracking-[0.18em] text-saffron-deep">
+              <p className="kicker">
                 {kindLabel[result.kind]}
               </p>
-              <h2 className="mt-1 font-serif text-2xl">{result.title}</h2>
+              <h2 className="mt-1 font-serif text-2xl heading-section">{result.title}</h2>
               <p className="mt-2 text-ink-soft">{result.excerpt}</p>
             </Link>
           </li>

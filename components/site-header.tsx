@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { Menu, Search, X } from "lucide-react";
 
-import { navItems, siteName } from "@/lib/site";
+import { navItems, siteHeaderTagline, siteName } from "@/lib/site";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -22,13 +22,11 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-indigo/95 text-paper-raised backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-white text-ink">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <Link href="/" className="min-w-0">
-          <span className="block font-serif text-xl tracking-tight">{siteName}</span>
-          <span className="hidden text-xs text-paper-raised/70 sm:block">
-            Indian thought, connected
-          </span>
+          <span className="block font-serif text-xl tracking-tight text-indigo">{siteName}</span>
+          <span className="hidden text-xs text-ink-soft sm:block">{siteHeaderTagline}</span>
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
@@ -36,13 +34,14 @@ export function SiteHeader() {
             const active =
               item.href === "/"
                 ? pathname === "/"
-                : pathname.startsWith(item.href.replace(/\/$/, ""));
+                : pathname.startsWith(item.href.replace(/\/$/, "")) ||
+                  (item.href === "/journeys/" && pathname.startsWith("/ideas"));
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-full px-3 py-1.5 text-sm transition ${
-                  active ? "bg-white/12 text-white" : "text-paper-raised/80 hover:bg-white/8 hover:text-white"
+                className={`rounded-md px-3 py-1.5 text-sm transition ${
+                  active ? "bg-wash-indigo text-indigo" : "text-ink-soft hover:bg-mist hover:text-indigo"
                 }`}
               >
                 {item.label}
@@ -56,20 +55,20 @@ export function SiteHeader() {
             <label className="sr-only" htmlFor="site-search">
               Search
             </label>
-            <div className="flex items-center rounded-full bg-white/10 px-3 py-1.5">
-              <Search className="h-4 w-4 text-paper-raised/70" aria-hidden />
+            <div className="flex items-center rounded-md border border-line bg-mist px-3 py-1.5">
+              <Search className="h-4 w-4 text-ink-soft" aria-hidden />
               <input
                 id="site-search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search texts and ideas"
-                className="w-44 bg-transparent px-2 text-sm text-white outline-none placeholder:text-paper-raised/50"
+                placeholder="Search texts and journeys"
+                className="w-44 bg-transparent px-2 text-sm text-ink outline-none placeholder:text-ink-soft/70"
               />
             </div>
           </form>
           <button
             type="button"
-            className="rounded-full p-2 hover:bg-white/10 lg:hidden"
+            className="rounded-md p-2 hover:bg-mist lg:hidden"
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
@@ -80,7 +79,7 @@ export function SiteHeader() {
       </div>
 
       {open ? (
-        <div className="border-t border-white/10 px-4 py-4 lg:hidden">
+        <div className="border-t border-line bg-white px-4 py-4 lg:hidden">
           <form onSubmit={onSearch} className="mb-4 md:hidden">
             <label className="sr-only" htmlFor="mobile-search">
               Search
@@ -89,8 +88,8 @@ export function SiteHeader() {
               id="mobile-search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search texts and ideas"
-              className="w-full rounded-2xl bg-white/10 px-4 py-3 text-sm text-white outline-none placeholder:text-paper-raised/50"
+              placeholder="Search texts and journeys"
+              className="w-full rounded-md border border-line bg-mist px-4 py-3 text-sm text-ink outline-none placeholder:text-ink-soft/70"
             />
           </form>
           <nav className="grid gap-1" aria-label="Mobile">
@@ -99,7 +98,7 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="rounded-xl px-3 py-2 text-paper-raised/90 hover:bg-white/10"
+                className="rounded-md px-3 py-2 text-ink hover:bg-mist"
               >
                 {item.label}
               </Link>

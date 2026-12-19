@@ -6,7 +6,7 @@ export const glossary: GlossaryEntry[] = [
     term: "Shruti",
     sanskrit: "श्रुति",
     iast: "śruti",
-    meaning: "That which is heard: the Vedic canon, treated as received revelation rather than ordinary authored literature.",
+    meaning: "That which is heard: the Vedic collection, treated as received revelation rather than ordinary authored literature.",
     seeAlso: { type: "text", slug: "four-vedas" },
   },
   {

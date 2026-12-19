@@ -9,7 +9,7 @@ export const texts: TextEntry[] = [
     kind: "family",
     era: "c. 1500–900 BCE, oral composition",
     summary:
-      "The oldest layer of the canon: four collections of hymns, chants, ritual formulas, and household rites, preserved by memory for centuries before writing.",
+      "The oldest layer of these writings: four collections of hymns, chants, ritual formulas, and household rites, preserved by memory for centuries before writing.",
     body: [
       "Veda means knowledge. In this tradition it names a body of heard teaching, Shruti, treated as authoritative because it was received and guarded, not because a single author signed it.",
       "The four Vedas are the Rigveda, Yajurveda, Samaveda, and Atharvaveda. They share a world of fire offerings, praise of powers such as Agni, Indra, and Soma, and a growing question about the order that holds the rite and the cosmos together.",
@@ -146,7 +146,7 @@ export const texts: TextEntry[] = [
     body: [
       "A useful map is not only four Vedas side by side, but four layers inside each Veda. The Samhita is the mantra collection. The Brahmana explains why the rite is built as it is. The Aranyaka carries the rite into the forest and begins to interpret it inwardly. The Upanishad sits at the end, Vedanta, and asks what the rite was always pointing toward.",
       "These layers overlap in time. They are a teaching sequence more than a neat museum timeline. A student might still learn mantras while a forest teacher is already speaking of the self.",
-      "This inner movement — from spoken rite, to meaning of rite, to the person who offers — is the first great correlation in the canon. Almost every later school decides where it stands on that path.",
+      "This inner movement — from spoken rite, to meaning of rite, to the person who offers — is the first great correlation in these writings. Almost every later school decides where it stands on that path.",
     ],
     asks: [
       "Is the Veda mainly command, explanation, or insight?",
@@ -433,7 +433,7 @@ export const texts: TextEntry[] = [
       "A theistic Upanishad: the Lord, Hara or Rudra, is the maker and inner ruler; devotion appears beside knowledge and yoga.",
     body: [
       "Not every Upanishad speaks in the impersonal key. The Shvetashvatara praises a personal Lord who weaves the world, dwells in the heart, and can be known by meditation and grace.",
-      "It also uses Samkhya-like language of the unborn female and the enjoyer, and Yoga-like language of steadying the body. The canon is already mixing streams.",
+      "It also uses Samkhya-like language of the unborn female and the enjoyer, and Yoga-like language of steadying the body. The traditions are already mixing streams.",
       "This text is a bridge toward later Shaiva and bhakti theologies, and toward the Gita’s personal God who is still the self of all.",
     ],
     asks: [
@@ -825,7 +825,7 @@ export const texts: TextEntry[] = [
     body: [
       "Mimamsa, especially Purva Mimamsa, asks what the Veda wants done. Dharma is not first a mystical insight. It is duty disclosed by Vedic command.",
       "The school develops a sophisticated philosophy of language. Words have eternal relation to meanings; a sentence’s force lies in what it enjoins. Ritual action yields an unseen potency, apurva, that later fruits.",
-      "Vedanta is sometimes called Uttara Mimamsa, the later inquiry. The pair shows the canon splitting a question: is the Veda mainly for doing, or for knowing?",
+      "Vedanta is sometimes called Uttara Mimamsa, the later inquiry. The pair shows the tradition splitting a question: is the Veda mainly for doing, or for knowing?",
     ],
     asks: [
       "How should a sacred sentence be interpreted?",
@@ -849,14 +849,14 @@ export const texts: TextEntry[] = [
     body: [
       "Vedanta means the conclusion of the Veda. Its root text, the Brahma Sutras, is terse almost to the point of code. Commentators supply the system.",
       "The great split is interpretive. Advaita, classically associated with Shankara, teaches non-duality: the self is Brahman, and difference is ultimately superimposed. Vishishtadvaita, associated with Ramanuja, teaches a qualified unity: souls and world are real modes of a personal Brahman. Dvaita, associated with Madhva, teaches eternal difference between God, souls, and matter.",
-      "This is Samanvaya under pressure. The same Upanishadic sentences are harmonized in more than one way. A good reader learns the shared canon first, then the commentarial forks.",
+      "This is Samanvaya under pressure. The same Upanishadic sentences are harmonized in more than one way. A good reader learns the shared texts first, then the commentarial forks.",
     ],
     asks: [
       "Is the self identical with Brahman, dependent on Brahman, or forever distinct?",
       "Is the world appearance, real transformation, or real difference?",
     ],
     later: [
-      "Bhakti Vedantas make devotion central without leaving the Upanishadic canon.",
+      "Bhakti Vedantas make devotion central without leaving the Upanishadic teachings.",
       "Modern Hindu philosophy is still largely a conversation with these commentaries.",
     ],
     relatedIdeas: ["atman-brahman", "moksha", "bhakti"],

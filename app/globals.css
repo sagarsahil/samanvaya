@@ -1,16 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f6f0e6;
-  --paper-raised: #fffaf3;
-  --ink: #1c1915;
-  --ink-soft: #5c5348;
-  --line: #e2d6c4;
+  --paper: #ffffff;
+  --paper-raised: #ffffff;
+  --ink: #1c2430;
+  --ink-soft: #5b6472;
+  --line: #e4ebf2;
   --saffron: #c45c26;
-  --saffron-deep: #8d3d14;
-  --indigo: #1e2433;
-  --indigo-soft: #2c3548;
+  --saffron-deep: #9a4316;
+  --indigo: #1e3a5f;
+  --indigo-soft: #2f5280;
+  --teal: #0f766e;
+  --teal-soft: #115e59;
   --gold: #b08948;
+  --copper: #b45309;
+  --mist: #f5f8fb;
+  --wash-saffron: #fff7f1;
+  --wash-indigo: #f3f7fb;
+  --wash-teal: #f1faf8;
 }
 
 @theme inline {
@@ -23,7 +30,14 @@
   --color-saffron-deep: var(--saffron-deep);
   --color-indigo: var(--indigo);
   --color-indigo-soft: var(--indigo-soft);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
   --color-gold: var(--gold);
+  --color-copper: var(--copper);
+  --color-mist: var(--mist);
+  --color-wash-saffron: var(--wash-saffron);
+  --color-wash-indigo: var(--wash-indigo);
+  --color-wash-teal: var(--wash-teal);
   --font-sans: var(--font-source-sans);
   --font-serif: var(--font-fraunces);
   --font-devanagari: var(--font-noto-devanagari);
@@ -34,16 +48,13 @@ html {
 }
 
 body {
-  background:
-    radial-gradient(1200px 500px at 10% -10%, rgba(196, 92, 38, 0.08), transparent 50%),
-    radial-gradient(900px 400px at 100% 0%, rgba(30, 36, 51, 0.06), transparent 46%),
-    var(--paper);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--font-source-sans), "Source Sans 3", sans-serif;
 }
 
 ::selection {
-  background: rgba(196, 92, 38, 0.22);
+  background: rgba(196, 92, 38, 0.16);
 }
 
 .font-serif {
@@ -56,4 +67,93 @@ body {
 
 .measure {
   max-width: 42rem;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: white;
+  box-shadow: 0 8px 24px rgba(30, 58, 95, 0.045);
+}
+
+.heading-page,
+.heading-section {
+  color: var(--indigo);
+}
+
+.heading-journey {
+  color: var(--teal);
+}
+
+.heading-text {
+  color: var(--saffron-deep);
+}
+
+.kicker {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--saffron-deep);
+}
+
+.kicker-teal {
+  color: var(--teal);
+}
+
+.kicker-indigo {
+  color: var(--indigo-soft);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  padding: 0.7rem 1.05rem;
+  font-size: 0.9rem;
+  font-weight: 550;
+  line-height: 1.2;
+}
+
+.btn-primary {
+  background: var(--indigo);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--indigo-soft);
+}
+
+.btn-teal {
+  background: var(--teal);
+  color: white;
+}
+
+.btn-teal:hover {
+  background: var(--teal-soft);
+}
+
+.btn-ghost {
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  border-color: var(--saffron);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.4rem;
+  border: 1px solid var(--line);
+  background: white;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.8rem;
+}
+
+.chip:hover {
+  border-color: var(--saffron);
 }

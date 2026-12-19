@@ -59,13 +59,13 @@ export type GlossaryEntry = {
   sanskrit: string;
   iast: string;
   meaning: string;
-  seeAlso?: { type: "text" | "idea"; slug: string };
+  seeAlso?: { type: "text" | "idea" | "journey"; slug: string };
 };
 
 export type SearchRecord = {
   id: string;
   title: string;
-  kind: "text" | "idea" | "glossary" | "timeline";
+  kind: "text" | "journey" | "glossary" | "timeline";
   href: string;
   excerpt: string;
   haystack: string;

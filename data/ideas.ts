@@ -143,7 +143,7 @@ export const ideas: IdeaEntry[] = [
     body: [
       "Moksha means release. Other names sit beside it: mukti, nirvana, kaivalya, apavarga. The shared intuition is that ordinary life, however pleasant, is not the last word if ignorance or bondage remains.",
       "The Upanishads often speak of knowing the self and becoming fearless. Samkhya and Yoga speak of isolation of the seer from nature. Nyaya speaks of freedom from pain after false knowledge ends. Vedanta speaks of realizing Brahman. Bhakti texts may speak of dwelling near the Lord.",
-      "A useful way to read the canon is to ask each text two questions. What binds? What frees? The answers change. The seriousness of the question does not.",
+      "A useful way to read these writings is to ask each text two questions. What binds? What frees? The answers change. The seriousness of the question does not.",
     ],
     acrossTime: [
       {
@@ -181,7 +181,7 @@ export const ideas: IdeaEntry[] = [
     sanskrit: "यज्ञ ज्ञान भक्ति",
     iast: "yajña jñāna bhakti",
     summary:
-      "Three offerings: the outer rite, the inner knowing, and the loving gift of the self. The canon keeps rearranging their rank.",
+      "Three offerings: the outer rite, the inner knowing, and the loving gift of the self. Later teachers keep rearranging their rank.",
     body: [
       "Yajna is sacrifice, the Vedic act of offering into fire with mantra. It trains a culture to give, to speak precisely, and to see the world as interconnected exchange.",
       "Jnana, in the Upanishads, is not information. It is knowing the self or Brahman so thoroughly that the old fear loosens. Ritual knowledge becomes lower knowledge if it never turns around to ask who offers.",
@@ -191,7 +191,7 @@ export const ideas: IdeaEntry[] = [
       {
         era: "Vedic rite",
         textSlug: "four-vedas",
-        note: "Yajna is the central religious technology of the early canon.",
+        note: "Yajna is the central religious practice of the early Vedic writings.",
       },
       {
         era: "Upanishadic turn",
