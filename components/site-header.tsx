@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { Menu, Search, X } from "lucide-react";
 
+import { SiteMark } from "@/components/site-mark";
 import { navItems, siteHeaderTagline, siteName } from "@/lib/site";
 
 export function SiteHeader() {
@@ -24,9 +25,12 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white text-ink">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <Link href="/" className="min-w-0">
-          <span className="block font-serif text-xl tracking-tight text-indigo">{siteName}</span>
-          <span className="hidden text-xs text-ink-soft sm:block">{siteHeaderTagline}</span>
+        <Link href="/" className="flex min-w-0 items-center gap-2.5">
+          <SiteMark className="h-8 w-8 shrink-0" />
+          <span className="min-w-0">
+            <span className="block font-serif text-xl tracking-tight text-indigo">{siteName}</span>
+            <span className="hidden text-xs text-ink-soft sm:block">{siteHeaderTagline}</span>
+          </span>
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">

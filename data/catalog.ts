@@ -1,10 +1,11 @@
 import { glossary } from "@/data/glossary";
 import { ideas, ideaBySlug } from "@/data/ideas";
+import { getReadings } from "@/data/readings";
 import { texts, textBySlug } from "@/data/texts";
 import { timeline } from "@/data/timeline";
 import type { SearchRecord } from "@/lib/types";
 
-export { glossary, ideas, texts, timeline, ideaBySlug, textBySlug };
+export { glossary, ideas, texts, timeline, ideaBySlug, textBySlug, getReadings };
 
 export function getText(slug: string) {
   return textBySlug[slug];

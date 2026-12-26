@@ -18,7 +18,7 @@ export default function TextsPage() {
         image={images.rigvedaManuscript}
         kicker="The writings"
         title="Texts"
-        body="Start with a family page if you want the landscape. Open a single text when you want the question that writing is actually asking. Journeys then carry that question across later writings."
+        body="Start with a family page if you want the landscape. Open a single text when you want the question that writing is actually asking. Each text page also links to a public-domain full reading. Journeys then carry that question across later writings."
       />
       <div className="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6">
         {textKinds.map((group) => {

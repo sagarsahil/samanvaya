@@ -3,9 +3,10 @@ import { notFound } from "next/navigation";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { QuoteBlock } from "@/components/quote-block";
+import { ReadTheText } from "@/components/read-the-text";
 import { RelatedLinks } from "@/components/related-links";
 import { TermLine } from "@/components/term-line";
-import { getText, texts } from "@/data/catalog";
+import { getReadings, getText, texts } from "@/data/catalog";
 
 type TextPageProps = {
   params: Promise<{ slug: string }>;
@@ -26,6 +27,7 @@ export default async function TextDetailPage({ params }: TextPageProps) {
   const { slug } = await params;
   const text = getText(slug);
   if (!text) notFound();
+  const readings = getReadings(text.slug);
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
@@ -54,6 +56,8 @@ export default async function TextDetailPage({ params }: TextPageProps) {
           <QuoteBlock quote={text.quote} />
         </div>
       ) : null}
+
+      {readings ? <ReadTheText readings={readings} /> : null}
 
       <section className="mt-12 grid gap-6 md:grid-cols-2">
         <div className="card bg-wash-saffron p-5">

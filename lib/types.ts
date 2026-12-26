@@ -16,6 +16,24 @@ export type Quote = {
   citation: string;
 };
 
+export type ReadingLanguage = "english" | "sanskrit" | "pali" | "prakrit";
+
+export type ReadingLink = {
+  label: string;
+  href: string;
+  language: ReadingLanguage;
+  translator?: string;
+  year?: string;
+  source: string;
+  note?: string;
+};
+
+export type TextReadings = {
+  intro?: string;
+  links: ReadingLink[];
+  memberSlugs?: string[];
+};
+
 export type TextEntry = {
   slug: string;
   title: string;

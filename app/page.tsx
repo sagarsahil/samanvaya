@@ -1,7 +1,8 @@
 import Link from "next/link";
 
+import { JourneyPhoto } from "@/components/journey-photo";
 import { TermLine } from "@/components/term-line";
-import { images } from "@/data/images";
+import { getJourneyImage, images } from "@/data/images";
 import { ideas } from "@/data/ideas";
 import { assetPath } from "@/lib/asset";
 import { journeyHref } from "@/lib/routes";
@@ -211,13 +212,16 @@ export default function HomePage() {
               <Link
                 key={idea.slug}
                 href={journeyHref(idea.slug)}
-                className="card px-5 py-5 hover:border-teal"
+                className="card overflow-hidden hover:border-teal"
               >
-                <p className="text-sm text-teal">
-                  {index + 1} · {idea.acrossTime.length} stops
-                </p>
-                <p className="mt-2 font-devanagari text-lg">{idea.sanskrit}</p>
-                <h3 className="mt-2 font-serif text-2xl heading-journey">{idea.title}</h3>
+                <JourneyPhoto image={getJourneyImage(idea.slug)} className="h-32" />
+                <div className="px-5 py-5">
+                  <p className="text-sm text-teal">
+                    {index + 1} · {idea.acrossTime.length} stops
+                  </p>
+                  <p className="mt-2 font-devanagari text-lg">{idea.sanskrit}</p>
+                  <h3 className="mt-2 font-serif text-2xl heading-journey">{idea.title}</h3>
+                </div>
               </Link>
             ))}
           </div>

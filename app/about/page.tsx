@@ -45,13 +45,25 @@ export default function AboutPage() {
           appears, it is a short citation for study, not a substitute for a full text.
         </p>
         <p>
+          Each text page has a <span className="font-medium text-ink">Read the text</span> card
+          that opens a public-domain full text on another site. Those links name the translator
+          and year. Older English can sound Victorian, and later scholars sometimes choose
+          different words. Sanskrit, Pali, or Prakrit links are there for readers who want the
+          original. Samanvaya does not host those full texts.
+        </p>
+        <p>
           Indian philosophy is not one voice. Vedanta schools disagree. Buddhists and Jains
           reject Vedic authority. Charvaka rejects the unseen. A good correlation does not flatten
           those differences. It shows where the questions meet.
         </p>
         <p>
           For a daily Bhagavad Gita verse with Sanskrit and English, visit{" "}
-          <a href={gitaVerseUrl} className="text-saffron-deep underline">
+          <a
+            href={gitaVerseUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-saffron-deep underline"
+          >
             Gita Verse of the Day
           </a>
           . To begin here, open the{" "}
@@ -77,9 +89,9 @@ export default function AboutPage() {
       <section className="card mt-12 bg-mist p-6">
         <h2 className="font-serif text-3xl heading-section">Photograph credits</h2>
         <p className="mt-3 text-ink-soft">
-          Background photographs come from Wikimedia Commons. Public-domain images are used as
-          such. Creative Commons images are used with attribution, and the license is named
-          beside each credit.
+          Photographs come from Wikimedia Commons. Public-domain images are used as such.
+          Creative Commons images are used with attribution, and the license is named beside
+          each credit.
         </p>
         <ul className="mt-5 space-y-3 text-sm text-ink-soft">
           {imageCredits.map((image) => (

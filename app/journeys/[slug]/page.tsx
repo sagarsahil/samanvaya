@@ -6,6 +6,8 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { RelatedLinks } from "@/components/related-links";
 import { TermLine } from "@/components/term-line";
 import { getIdea, getText, ideas } from "@/data/catalog";
+import { getJourneyImage } from "@/data/images";
+import { assetPath } from "@/lib/asset";
 import { journeyHref, textHref } from "@/lib/routes";
 
 type JourneyPageProps = {
@@ -31,27 +33,42 @@ export default async function JourneyDetailPage({ params }: JourneyPageProps) {
   const index = ideas.findIndex((item) => item.slug === idea.slug);
   const previous = index > 0 ? ideas[index - 1] : null;
   const next = index < ideas.length - 1 ? ideas[index + 1] : null;
+  const image = getJourneyImage(idea.slug);
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-      <Breadcrumbs
-        items={[
-          { href: "/", label: "Start" },
-          { href: "/journeys/", label: "Journeys" },
-          { label: idea.title },
-        ]}
-      />
-      <p className="kicker kicker-teal mt-6">Journey {index + 1}</p>
-      <h1 className="mt-3 font-serif text-5xl heading-journey">{idea.title}</h1>
-      <div className="mt-4">
-        <TermLine sanskrit={idea.sanskrit} iast={idea.iast} />
-      </div>
-      <p className="mt-6 max-w-3xl text-xl leading-8 text-ink-soft">{idea.summary}</p>
-      <p className="mt-3 text-sm text-ink-soft">
-        {idea.acrossTime.length} stops. Read them in order, then open any text that asks for a longer stay.
-      </p>
+    <main>
+      <section className="relative isolate overflow-hidden border-b border-line">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${assetPath(image.src)})` }}
+          aria-hidden
+        />
+        <div className="absolute inset-0 bg-white/90 sm:bg-transparent sm:bg-gradient-to-r sm:from-white sm:via-white/90 sm:to-white/42" />
+        <div className="relative mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+          <Breadcrumbs
+            items={[
+              { href: "/", label: "Start" },
+              { href: "/journeys/", label: "Journeys" },
+              { label: idea.title },
+            ]}
+          />
+          <p className="kicker kicker-teal mt-6">Journey {index + 1}</p>
+          <h1 className="mt-3 font-serif text-5xl heading-journey">{idea.title}</h1>
+          <div className="mt-4">
+            <TermLine sanskrit={idea.sanskrit} iast={idea.iast} />
+          </div>
+          <p className="mt-6 max-w-3xl text-xl leading-8 text-ink-soft">{idea.summary}</p>
+          <p className="mt-3 text-sm text-ink-soft">
+            {idea.acrossTime.length} stops. Read them in order, then open any text that asks for a longer stay.
+          </p>
+          <p className="mt-6 text-xs text-ink-soft/80">
+            Photo: {image.credit} · {image.license}
+          </p>
+        </div>
+      </section>
 
-      <div className="mt-8 max-w-3xl space-y-5 text-lg leading-8">
+      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+      <div className="max-w-3xl space-y-5 text-lg leading-8">
         {idea.body.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
@@ -126,6 +143,7 @@ export default async function JourneyDetailPage({ params }: JourneyPageProps) {
           </Link>
         ) : null}
       </nav>
+      </div>
     </main>
   );
 }
