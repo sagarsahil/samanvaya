@@ -4,6 +4,8 @@ Indian Philosophy, connected across centuries.
 
 Samanvaya is an English-first learning map of Indian philosophical writings: the Vedas, Upanishads, epics, Bhagavad Gita, Puranas, and darshanas. Each page keeps the original term, a transliteration, and a plain-English explanation, then shows how later texts pick the idea up.
 
+Each text page also has a **Read the text** card that opens a public-domain full reading on another site. Those links name the translator, year, and source. Samanvaya does not host the full texts.
+
 Live site:
 
 [https://sagarsahil.github.io/samanvaya/](https://sagarsahil.github.io/samanvaya/)
@@ -31,9 +33,10 @@ That push starts the **Deploy GitHub Pages** workflow. After the workflow succee
 
 You need Node.js 22 or newer.
 
-To build the static site:
+To lint and build the static site:
 
 ```bash
+npm run lint
 npm run build
 ```
 
@@ -56,3 +59,17 @@ This is a curated set of writings, not a complete verse-by-verse translation. Su
 Background photographs are from Wikimedia Commons. Public-domain images are used as such. Creative Commons images are credited on the About page.
 
 A companion daily Gita reader lives at [gitaverseofday.com](https://www.gitaverseofday.com).
+
+## Community
+
+- [Contributing](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security policy](SECURITY.md)
+- [Issue templates](.github/ISSUE_TEMPLATE)
+- [Pull request template](.github/pull_request_template.md)
+
+## License
+
+- Source code is licensed under the [MIT License](LICENSE).
+- Original educational writing is licensed under [CC BY 4.0](LICENSE-CONTENT.md).
+- Photographs keep the Wikimedia Commons licenses named on the About page.

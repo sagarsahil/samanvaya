@@ -1,0 +1,66 @@
+name: Site bug
+description: Report a broken page, layout problem, failed link, or other site defect.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep Samanvaya usable. Please do not report security vulnerabilities here. Use the [security policy](https://github.com/sagarsahil/samanvaya/blob/main/SECURITY.md) instead.
+  - type: input
+    id: page
+    attributes:
+      label: Page or URL
+      description: Where did you see the problem?
+      placeholder: https://sagarsahil.github.io/samanvaya/texts/isha-upanishad/
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. See ...
+    validations:
+      required: true
+  - type: dropdown
+    id: viewport
+    attributes:
+      label: Viewport
+      options:
+        - Desktop
+        - Mobile
+        - Both
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Safari on iPhone, Chrome on macOS
+    validations:
+      required: false
+  - type: upload
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Add screenshots if they help show the problem.
+    validations:
+      required: false
+  - type: checkboxes
+    id: conduct
+    attributes:
+      label: Code of Conduct
+      options:
+        - label: I agree to follow this project's [Code of Conduct](https://github.com/sagarsahil/samanvaya/blob/main/CODE_OF_CONDUCT.md).
+          required: true

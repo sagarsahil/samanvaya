@@ -1,0 +1,57 @@
+name: Content correction
+description: Suggest a fix for a summary, date, name, connection, or reading link.
+title: "[Content]: "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Samanvaya is a curated English-first map. Please point to the page and say what should change. Do not paste modern copyrighted translations into the issue.
+  - type: input
+    id: page
+    attributes:
+      label: Page or URL
+      placeholder: https://sagarsahil.github.io/samanvaya/texts/katha-upanishad/
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of correction is this?
+      options:
+        - Summary or explanation
+        - Date or historical range
+        - Name, transliteration, or glossary term
+        - Connection between texts or journeys
+        - Outbound reading link
+        - Photograph credit or license
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current wording or link
+      description: Quote the current text, or paste the current URL.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed correction
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source or reason
+      description: Name a public source, or explain why the current wording is unclear.
+    validations:
+      required: true
+  - type: checkboxes
+    id: conduct
+    attributes:
+      label: Code of Conduct
+      options:
+        - label: I agree to follow this project's [Code of Conduct](https://github.com/sagarsahil/samanvaya/blob/main/CODE_OF_CONDUCT.md).
+          required: true

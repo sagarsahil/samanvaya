@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/sagarsahil/samanvaya/security/advisories/new
+    about: Please report security issues privately, not in a public GitHub issue.
+  - name: Live site
+    url: https://sagarsahil.github.io/samanvaya/
+    about: Open the published Samanvaya site.
