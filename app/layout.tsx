@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Noto_Serif_Devanagari, Source_Sans_3 } from "next/font/google";
+import localFont from "next/font/local";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -7,20 +7,28 @@ import { githubPagesUrl, siteDescription, siteName, siteTagline } from "@/lib/si
 
 import "./globals.css";
 
-const sourceSans = Source_Sans_3({
+const sourceSans = localFont({
+  src: "./fonts/source-sans-3.woff2",
+  weight: "200 900",
   variable: "--font-source-sans",
-  subsets: ["latin"],
+  display: "swap",
+  adjustFontFallback: "Arial",
 });
 
-const fraunces = Fraunces({
+const fraunces = localFont({
+  src: "./fonts/fraunces.woff2",
+  weight: "100 900",
   variable: "--font-fraunces",
-  subsets: ["latin"],
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-const devanagari = Noto_Serif_Devanagari({
+const devanagari = localFont({
+  src: "./fonts/noto-serif-devanagari.woff2",
+  weight: "100 900",
   variable: "--font-noto-devanagari",
-  subsets: ["devanagari", "latin"],
-  weight: ["500", "600"],
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
 export const metadata: Metadata = {

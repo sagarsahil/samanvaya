@@ -12,6 +12,7 @@ License text: [https://creativecommons.org/licenses/by/4.0/](https://creativecom
 
 - Source code is licensed under the MIT License in [LICENSE](LICENSE).
 - Photographs come from Wikimedia Commons and keep the license named beside each credit on the About page. Some are public domain. Others are Creative Commons and require attribution.
+- Site fonts in `app/fonts/` are Source Sans 3, Fraunces, and Noto Serif Devanagari. They are licensed under the SIL Open Font License 1.1. The license texts sit beside the font files.
 - Outbound reading links point to texts hosted elsewhere. Those texts keep the rights and licenses of their own sources.
 - Short quoted lines on the site are citations for study. They are not a grant of rights in the underlying traditional texts.
 

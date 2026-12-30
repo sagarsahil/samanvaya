@@ -73,3 +73,4 @@ A companion daily Gita reader lives at [gitaverseofday.com](https://www.gitavers
 - Source code is licensed under the [MIT License](LICENSE).
 - Original educational writing is licensed under [CC BY 4.0](LICENSE-CONTENT.md).
 - Photographs keep the Wikimedia Commons licenses named on the About page.
+- Site fonts are licensed under the SIL Open Font License 1.1. See [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
