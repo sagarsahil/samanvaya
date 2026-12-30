@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { LineCallout } from "@/components/line-callout";
 import { QuoteBlock } from "@/components/quote-block";
 import { ReadTheText } from "@/components/read-the-text";
 import { RelatedLinks } from "@/components/related-links";
@@ -56,6 +57,8 @@ export default async function TextDetailPage({ params }: TextPageProps) {
           <QuoteBlock quote={text.quote} />
         </div>
       ) : null}
+
+      <LineCallout textSlug={text.slug} />
 
       {readings ? <ReadTheText readings={readings} /> : null}
 

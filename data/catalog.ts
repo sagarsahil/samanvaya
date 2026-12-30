@@ -1,11 +1,12 @@
 import { glossary } from "@/data/glossary";
 import { ideas, ideaBySlug } from "@/data/ideas";
+import { lineBySlug, lines } from "@/data/lines";
 import { getReadings } from "@/data/readings";
 import { texts, textBySlug } from "@/data/texts";
 import { timeline } from "@/data/timeline";
 import type { SearchRecord } from "@/lib/types";
 
-export { glossary, ideas, texts, timeline, ideaBySlug, textBySlug, getReadings };
+export { glossary, ideas, lines, texts, timeline, ideaBySlug, textBySlug, getReadings };
 
 export function getText(slug: string) {
   return textBySlug[slug];
@@ -13,6 +14,10 @@ export function getText(slug: string) {
 
 export function getIdea(slug: string) {
   return ideaBySlug[slug];
+}
+
+export function getLine(slug: string) {
+  return lineBySlug[slug];
 }
 
 export const searchIndex: SearchRecord[] = [
@@ -42,6 +47,29 @@ export const searchIndex: SearchRecord[] = [
     href: `/journeys/${idea.slug}/`,
     excerpt: idea.summary,
     haystack: [idea.title, idea.sanskrit, idea.iast, idea.summary, ...idea.body, "journey"]
+      .join(" ")
+      .toLowerCase(),
+  })),
+  ...lines.map((line) => ({
+    id: `line-${line.slug}`,
+    title: line.title,
+    kind: "line" as const,
+    href: `/lines/${line.slug}/`,
+    excerpt: line.summary,
+    haystack: [
+      line.title,
+      line.summary,
+      line.quote.devanagari,
+      line.quote.iast,
+      line.quote.english,
+      ...line.setting,
+      ...line.readings.flatMap((reading) => [
+        reading.teacher,
+        reading.school,
+        reading.rendering,
+        ...reading.body,
+      ]),
+    ]
       .join(" ")
       .toLowerCase(),
   })),

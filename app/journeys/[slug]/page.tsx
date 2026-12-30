@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { LineCallout } from "@/components/line-callout";
 import { RelatedLinks } from "@/components/related-links";
 import { TermLine } from "@/components/term-line";
 import { getIdea, getText, ideas } from "@/data/catalog";
@@ -73,6 +74,8 @@ export default async function JourneyDetailPage({ params }: JourneyPageProps) {
           <p key={paragraph}>{paragraph}</p>
         ))}
       </div>
+
+      <LineCallout ideaSlug={idea.slug} />
 
       <section className="mt-12">
         <p className="kicker kicker-teal">The path</p>

@@ -80,10 +80,51 @@ export type GlossaryEntry = {
   seeAlso?: { type: "text" | "idea" | "journey"; slug: string };
 };
 
+export type LineSource = {
+  label: string;
+  detail: string;
+  href?: string;
+  host?: string;
+};
+
+export type LineReading = {
+  id: string;
+  teacher: string;
+  school: string;
+  era: string;
+  rendering: string;
+  that: string;
+  you: string;
+  relation: string;
+  body: string[];
+  challenge: string;
+  source: LineSource;
+};
+
+export type LineEntry = {
+  slug: string;
+  title: string;
+  summary: string;
+  quote: Quote;
+  textSlug: string;
+  setting: string[];
+  hinge: {
+    title: string;
+    body: string;
+    splits: { devanagari: string; iast: string; english: string }[];
+  };
+  readings: LineReading[];
+  modern: { title: string; body: string[]; source: LineSource };
+  shared: string;
+  questions: string[];
+  relatedIdeas: string[];
+  relatedTexts: string[];
+};
+
 export type SearchRecord = {
   id: string;
   title: string;
-  kind: "text" | "journey" | "glossary" | "timeline";
+  kind: "text" | "journey" | "line" | "glossary" | "timeline";
   href: string;
   excerpt: string;
   haystack: string;

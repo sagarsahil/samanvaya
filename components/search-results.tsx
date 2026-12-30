@@ -9,6 +9,7 @@ import { searchCatalog } from "@/data/catalog";
 const kindLabel = {
   text: "Text",
   journey: "Journey",
+  line: "One line, many readings",
   glossary: "Glossary",
   timeline: "Timeline",
 } as const;
