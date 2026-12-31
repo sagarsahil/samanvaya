@@ -18,14 +18,11 @@ export function SiteFooter() {
           </p>
         </div>
         <div className="flex flex-wrap gap-4 text-sm text-ink-soft">
+          <Link href="/start/" className="hover:text-ink">
+            Start here
+          </Link>
           <Link href="/about/" className="hover:text-ink">
-            About this map
-          </Link>
-          <Link href="/map/" className="hover:text-ink">
-            Knowledge graph
-          </Link>
-          <Link href="/journeys/" className="hover:text-ink">
-            Journeys
+            About
           </Link>
           <a href={gitaVerseUrl} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
             Gita Verse of the Day

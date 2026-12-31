@@ -6,6 +6,10 @@ export const ideas: IdeaEntry[] = [
     title: "Rita and Dharma",
     sanskrit: "ऋत धर्म",
     iast: "ṛta dharma",
+    question: "What is the right thing to do?",
+    plain:
+      "From keeping the world in order to making a painful choice: how ideas of duty grew, and why they were never simple.",
+    goodFirst: true,
     summary:
       "From cosmic order to lived duty: the thread that asks what holds a world, a rite, and a life together.",
     body: [
@@ -48,6 +52,9 @@ export const ideas: IdeaEntry[] = [
     title: "Atman and Brahman",
     sanskrit: "आत्मन् ब्रह्मन्",
     iast: "ātman brahman",
+    question: "Who am I, really?",
+    plain:
+      "Is there something in you that never changes, and is it connected to everything else? These writers give very different answers.",
     summary:
       "The self and the vast: the Upanishadic pair that later Vedanta never stops interpreting.",
     body: [
@@ -96,6 +103,10 @@ export const ideas: IdeaEntry[] = [
     title: "Karma and Rebirth",
     sanskrit: "कर्म पुनर्जन्म",
     iast: "karma punarjanma",
+    question: "What happens after death?",
+    plain:
+      "Many of these writers thought our actions shape another life. Others said there is no proof of one. Hear both sides.",
+    goodFirst: true,
     summary:
       "Action that leaves a trace: from ritual result to a moral cosmos of repeated birth.",
     body: [
@@ -138,6 +149,9 @@ export const ideas: IdeaEntry[] = [
     title: "Moksha",
     sanskrit: "मोक्ष",
     iast: "mokṣa",
+    question: "What would it mean to be free?",
+    plain:
+      "Many of these schools want freedom. They disagree about what traps us, and about what being free is like.",
     summary:
       "Release: the shared name for freedom from bondage, even when schools disagree about what is bound and what freedom feels like.",
     body: [
@@ -180,6 +194,9 @@ export const ideas: IdeaEntry[] = [
     title: "Yajna, Jnana, and Bhakti",
     sanskrit: "यज्ञ ज्ञान भक्ति",
     iast: "yajña jñāna bhakti",
+    question: "Is it better to act, to know, or to love?",
+    plain:
+      "Ritual, insight and devotion: three ways to live a spiritual life, and a long argument about which comes first.",
     summary:
       "Three offerings: the outer rite, the inner knowing, and the loving gift of the self. Later teachers keep rearranging their rank.",
     body: [
@@ -222,6 +239,10 @@ export const ideas: IdeaEntry[] = [
     title: "Yoga and the Mind",
     sanskrit: "योग चित्त",
     iast: "yoga citta",
+    question: "How can I steady my mind?",
+    plain:
+      "Long before yoga classes, one of these texts compared the senses to horses that need a steady driver. Others worked out the training.",
+    goodFirst: true,
     summary:
       "Training attention: from Upanishadic chariot imagery to Patanjali’s limbs and the Gita’s many yogas.",
     body: [
@@ -264,6 +285,9 @@ export const ideas: IdeaEntry[] = [
     title: "Purusha and Prakriti",
     sanskrit: "पुरुष प्रकृति",
     iast: "puruṣa prakṛti",
+    question: "What in me is watching?",
+    plain:
+      "Thoughts and moods keep changing. Some thinkers said the part of you that notices them is something else entirely.",
     summary:
       "Seer and nature: Samkhya’s pair, borrowed and revised by Yoga, the Gita, and Goddess traditions.",
     body: [
@@ -306,6 +330,9 @@ export const ideas: IdeaEntry[] = [
     title: "Bhakti",
     sanskrit: "भक्ति",
     iast: "bhakti",
+    question: "Can love be a path to God?",
+    plain:
+      "How devotion moved from a few old verses into stories, songs and everyday life.",
     summary:
       "Loving participation: a thread from late Upanishads through the Gita into Puranas, temples, and regional poetry.",
     body: [

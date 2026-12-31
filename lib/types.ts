@@ -41,6 +41,10 @@ export type TextEntry = {
   iast: string;
   kind: TextKind;
   era: string;
+  /** One or two sentences for a reader with no background. */
+  plain: string;
+  /** Where a newcomer should go after this page. */
+  next: { slug: string; why: string };
   summary: string;
   body: string[];
   asks: string[];
@@ -55,6 +59,12 @@ export type IdeaEntry = {
   title: string;
   sanskrit: string;
   iast: string;
+  /** The journey as a question anyone might ask. */
+  question: string;
+  /** One or two sentences for a reader with no background. */
+  plain: string;
+  /** Suggested to people who are new to the site. */
+  goodFirst?: boolean;
   summary: string;
   body: string[];
   acrossTime: { era: string; textSlug: string; note: string }[];

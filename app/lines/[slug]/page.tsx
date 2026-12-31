@@ -4,8 +4,10 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { QuoteBlock } from "@/components/quote-block";
 import { RelatedLinks } from "@/components/related-links";
+import { TermedText } from "@/components/termed-text";
 import { getLine, getText, lines } from "@/data/catalog";
 import { textHref } from "@/lib/routes";
+import { markTerms } from "@/lib/terms";
 import type { LineSource } from "@/lib/types";
 
 type LinePageProps = {
@@ -54,7 +56,7 @@ export default async function LineDetailPage({ params }: LinePageProps) {
     <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
       <Breadcrumbs
         items={[
-          { href: "/", label: "Start" },
+          { href: "/", label: "Home" },
           { href: "/texts/", label: "Texts" },
           ...(text ? [{ href: textHref(text.slug), label: text.title }] : []),
           { label: line.title },
@@ -71,8 +73,10 @@ export default async function LineDetailPage({ params }: LinePageProps) {
       <section className="mt-12 max-w-3xl">
         <h2 className="font-serif text-3xl heading-section">Where it is said</h2>
         <div className="mt-4 space-y-5 text-lg leading-8">
-          {line.setting.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+          {markTerms(line.setting).map((segments, index) => (
+            <p key={index}>
+              <TermedText segments={segments} />
+            </p>
           ))}
         </div>
       </section>

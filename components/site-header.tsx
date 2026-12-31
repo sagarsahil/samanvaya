@@ -5,8 +5,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { Menu, Search, X } from "lucide-react";
 
+import { ExploreMenu } from "@/components/explore-menu";
 import { SiteMark } from "@/components/site-mark";
-import { navItems, siteHeaderTagline, siteName } from "@/lib/site";
+import { exploreItems, navItems, siteHeaderTagline, siteName } from "@/lib/site";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -36,10 +37,8 @@ export function SiteHeader() {
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
           {navItems.map((item) => {
             const active =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href.replace(/\/$/, "")) ||
-                  (item.href === "/journeys/" && pathname.startsWith("/ideas"));
+              pathname.startsWith(item.href.replace(/\/$/, "")) ||
+              (item.href === "/journeys/" && pathname.startsWith("/ideas"));
             return (
               <Link
                 key={item.href}
@@ -52,6 +51,9 @@ export function SiteHeader() {
               </Link>
             );
           })}
+          <ExploreMenu
+            active={exploreItems.some((item) => pathname.startsWith(item.href.replace(/\/$/, "")))}
+          />
         </nav>
 
         <div className="flex items-center gap-2">
@@ -105,6 +107,18 @@ export function SiteHeader() {
                 className="rounded-md px-3 py-2 text-ink hover:bg-mist"
               >
                 {item.label}
+              </Link>
+            ))}
+            <p className="mt-2 border-t border-line px-3 pt-4 text-sm text-ink-soft">Explore</p>
+            {exploreItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="rounded-md px-3 py-2 text-ink hover:bg-mist"
+              >
+                {item.label}
+                <span className="ml-2 text-sm text-ink-soft">{item.note}</span>
               </Link>
             ))}
           </nav>

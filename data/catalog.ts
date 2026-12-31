@@ -8,6 +8,12 @@ import type { SearchRecord } from "@/lib/types";
 
 export { glossary, ideas, lines, texts, timeline, ideaBySlug, textBySlug, getReadings };
 
+/** Journeys with the ones suggested to newcomers first. */
+export const orderedJourneys = [
+  ...ideas.filter((idea) => idea.goodFirst),
+  ...ideas.filter((idea) => !idea.goodFirst),
+];
+
 export function getText(slug: string) {
   return textBySlug[slug];
 }
@@ -26,11 +32,12 @@ export const searchIndex: SearchRecord[] = [
     title: text.title,
     kind: "text" as const,
     href: `/texts/${text.slug}/`,
-    excerpt: text.summary,
+    excerpt: text.plain,
     haystack: [
       text.title,
       text.sanskrit,
       text.iast,
+      text.plain,
       text.summary,
       text.era,
       ...text.body,
@@ -42,11 +49,20 @@ export const searchIndex: SearchRecord[] = [
   })),
   ...ideas.map((idea) => ({
     id: `idea-${idea.slug}`,
-    title: idea.title,
+    title: `${idea.question} (${idea.title})`,
     kind: "journey" as const,
     href: `/journeys/${idea.slug}/`,
-    excerpt: idea.summary,
-    haystack: [idea.title, idea.sanskrit, idea.iast, idea.summary, ...idea.body, "journey"]
+    excerpt: idea.plain,
+    haystack: [
+      idea.title,
+      idea.question,
+      idea.plain,
+      idea.sanskrit,
+      idea.iast,
+      idea.summary,
+      ...idea.body,
+      "journey",
+    ]
       .join(" ")
       .toLowerCase(),
   })),

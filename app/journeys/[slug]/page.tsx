@@ -6,10 +6,12 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { LineCallout } from "@/components/line-callout";
 import { RelatedLinks } from "@/components/related-links";
 import { TermLine } from "@/components/term-line";
-import { getIdea, getText, ideas } from "@/data/catalog";
+import { TermedText } from "@/components/termed-text";
+import { getIdea, getText, ideas, orderedJourneys } from "@/data/catalog";
 import { getJourneyImage } from "@/data/images";
 import { assetPath } from "@/lib/asset";
-import { journeyHref, textHref } from "@/lib/routes";
+import { journeyHref, journeyStopHref } from "@/lib/routes";
+import { markTerms } from "@/lib/terms";
 
 type JourneyPageProps = {
   params: Promise<{ slug: string }>;
@@ -23,7 +25,7 @@ export async function generateMetadata({ params }: JourneyPageProps): Promise<Me
   const { slug } = await params;
   const idea = getIdea(slug);
   if (!idea) return { title: "Journey" };
-  return { title: idea.title, description: idea.summary };
+  return { title: `${idea.question} ${idea.title}`, description: idea.plain };
 }
 
 export default async function JourneyDetailPage({ params }: JourneyPageProps) {
@@ -31,9 +33,17 @@ export default async function JourneyDetailPage({ params }: JourneyPageProps) {
   const idea = getIdea(slug);
   if (!idea) notFound();
 
-  const index = ideas.findIndex((item) => item.slug === idea.slug);
-  const previous = index > 0 ? ideas[index - 1] : null;
-  const next = index < ideas.length - 1 ? ideas[index + 1] : null;
+  const index = orderedJourneys.findIndex((item) => item.slug === idea.slug);
+  const previous = orderedJourneys[index - 1];
+  const next = orderedJourneys[index + 1];
+  const firstStop = getText(idea.acrossTime[0].textSlug);
+  const [summary, ...rest] = markTerms([
+    idea.summary,
+    ...idea.body,
+    ...idea.acrossTime.map((step) => step.note),
+  ]);
+  const body = rest.slice(0, idea.body.length);
+  const notes = rest.slice(idea.body.length);
   const image = getJourneyImage(idea.slug);
 
   return (
@@ -48,20 +58,25 @@ export default async function JourneyDetailPage({ params }: JourneyPageProps) {
         <div className="relative mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
           <Breadcrumbs
             items={[
-              { href: "/", label: "Start" },
+              { href: "/", label: "Home" },
               { href: "/journeys/", label: "Journeys" },
-              { label: idea.title },
+              { label: idea.question },
             ]}
           />
-          <p className="kicker kicker-teal mt-6">Journey {index + 1}</p>
-          <h1 className="mt-3 font-serif text-5xl heading-journey">{idea.title}</h1>
-          <div className="mt-4">
+          <p className="kicker kicker-teal mt-6">
+            {idea.goodFirst ? "Good first journey" : "Journey"} · {idea.acrossTime.length} stops
+          </p>
+          <h1 className="mt-3 max-w-3xl font-serif text-4xl leading-tight heading-journey sm:text-5xl">
+            {idea.question}
+          </h1>
+          <p className="mt-4 max-w-2xl text-xl leading-8 text-ink-soft">{idea.plain}</p>
+          <Link href={journeyStopHref(firstStop.slug, idea.slug)} className="btn btn-teal mt-6">
+            Start with stop 1: {firstStop.title}
+          </Link>
+          <div className="mt-6">
+            <p className="font-serif text-lg text-ink">{idea.title}</p>
             <TermLine sanskrit={idea.sanskrit} iast={idea.iast} />
           </div>
-          <p className="mt-6 max-w-3xl text-xl leading-8 text-ink-soft">{idea.summary}</p>
-          <p className="mt-3 text-sm text-ink-soft">
-            {idea.acrossTime.length} stops. Read them in order, then open any text that asks for a longer stay.
-          </p>
           <p className="mt-6 text-xs text-ink-soft/80">
             Photo: {image.credit} · {image.license}
           </p>
@@ -70,8 +85,13 @@ export default async function JourneyDetailPage({ params }: JourneyPageProps) {
 
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
       <div className="max-w-3xl space-y-5 text-lg leading-8">
-        {idea.body.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
+        <p className="text-xl text-ink-soft">
+          <TermedText segments={summary} />
+        </p>
+        {body.map((segments, paragraphIndex) => (
+          <p key={paragraphIndex}>
+            <TermedText segments={segments} />
+          </p>
         ))}
       </div>
 
@@ -92,7 +112,7 @@ export default async function JourneyDetailPage({ params }: JourneyPageProps) {
                   <p className="text-sm text-teal">{step.era}</p>
                   {text ? (
                     <Link
-                      href={textHref(text.slug)}
+                      href={journeyStopHref(text.slug, idea.slug)}
                       className="mt-1 block font-serif text-2xl heading-text hover:underline"
                     >
                       {text.title}
@@ -100,13 +120,15 @@ export default async function JourneyDetailPage({ params }: JourneyPageProps) {
                   ) : (
                     <p className="mt-1 font-serif text-2xl">{step.textSlug}</p>
                   )}
-                  <p className="mt-2 text-ink-soft">{step.note}</p>
+                  <p className="mt-2 text-ink-soft">
+                    <TermedText segments={notes[stopIndex]} />
+                  </p>
                   {text ? (
                     <Link
-                      href={textHref(text.slug)}
+                      href={journeyStopHref(text.slug, idea.slug)}
                       className="mt-4 inline-flex text-sm font-medium text-teal hover:underline"
                     >
-                      Read this text
+                      Go to stop {stopIndex + 1}
                     </Link>
                   ) : null}
                 </article>
@@ -131,7 +153,7 @@ export default async function JourneyDetailPage({ params }: JourneyPageProps) {
             className="card p-5 hover:border-teal"
           >
             <p className="text-sm text-ink-soft">Previous journey</p>
-            <p className="mt-2 font-serif text-2xl heading-journey">{previous.title}</p>
+            <p className="mt-2 font-serif text-2xl heading-journey">{previous.question}</p>
           </Link>
         ) : (
           <div />
@@ -142,7 +164,7 @@ export default async function JourneyDetailPage({ params }: JourneyPageProps) {
             className="card p-5 text-right hover:border-teal"
           >
             <p className="text-sm text-ink-soft">Next journey</p>
-            <p className="mt-2 font-serif text-2xl heading-journey">{next.title}</p>
+            <p className="mt-2 font-serif text-2xl heading-journey">{next.question}</p>
           </Link>
         ) : null}
       </nav>

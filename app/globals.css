@@ -157,3 +157,13 @@ body {
 .chip:hover {
   border-color: var(--saffron);
 }
+
+.popover {
+  position: absolute;
+  inset: auto;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: white;
+  box-shadow: 0 12px 32px rgba(30, 58, 95, 0.16);
+}

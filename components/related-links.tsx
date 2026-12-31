@@ -55,7 +55,7 @@ export function RelatedLinks({
               href={journeyHref(idea.slug)}
               className="rounded-md bg-teal px-3 py-1.5 text-sm text-white transition hover:bg-teal-soft"
             >
-              {idea.title}
+              {idea.question}
             </Link>
           ))}
         </div>

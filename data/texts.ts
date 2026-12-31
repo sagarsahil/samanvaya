@@ -8,6 +8,12 @@ export const texts: TextEntry[] = [
     iast: "caturveda",
     kind: "family",
     era: "c. 1500–900 BCE, oral composition",
+    plain:
+      "The oldest writings here: four collections of hymns, chants and ritual words, carried by memory long before they were written down.",
+    next: {
+      slug: "rigveda",
+      why: "The oldest of the four, and the easiest one to sample.",
+    },
     summary:
       "The oldest layer of these writings: four collections of hymns, chants, ritual formulas, and household rites, preserved by memory for centuries before writing.",
     body: [
@@ -35,6 +41,12 @@ export const texts: TextEntry[] = [
     iast: "ṛgveda",
     kind: "veda",
     era: "c. 1500–1200 BCE",
+    plain:
+      "Songs of praise to fire, dawn, rain and the gods. A few stop to wonder how anything came to exist at all.",
+    next: {
+      slug: "upanishads",
+      why: "Where the wondering in these hymns becomes the main subject.",
+    },
     summary:
       "The oldest Veda: a collection of hymns, many of them praise-songs used in solemn rites, already asking what lies behind the gods and the dawn.",
     body: [
@@ -66,6 +78,12 @@ export const texts: TextEntry[] = [
     iast: "yajurveda",
     kind: "veda",
     era: "later Vedic period, c. 1200–900 BCE",
+    plain:
+      "The working handbook of the ritual: what to say, what to do, and when.",
+    next: {
+      slug: "katha-upanishad",
+      why: "A story that begins at a ritual and turns into a talk with Death.",
+    },
     summary:
       "The Veda of sacrificial formulas: prose and verse instructions that tell the priest what to say and do as the rite unfolds.",
     body: [
@@ -91,6 +109,12 @@ export const texts: TextEntry[] = [
     iast: "sāmaveda",
     kind: "veda",
     era: "later Vedic period",
+    plain:
+      "Mostly verses from the Rigveda, set to melody. Here the singing itself is part of the offering.",
+    next: {
+      slug: "chandogya-upanishad",
+      why: "This teaching belongs to a Samaveda school.",
+    },
     summary:
       "The Veda of melody: mostly Rigvedic verses set to chant, showing that sound itself was treated as a sacred technology.",
     body: [
@@ -116,6 +140,12 @@ export const texts: TextEntry[] = [
     iast: "atharvaveda",
     kind: "veda",
     era: "later Vedic period",
+    plain:
+      "The Veda closest to home: words for healing, protection, marriage and kings, with some surprising poems about breath and time.",
+    next: {
+      slug: "mundaka-upanishad",
+      why: "A short text linked to this Veda that asks which kind of knowledge matters most.",
+    },
     summary:
       "The Veda closest to household life: healing charms, protection rites, royal consecration, and speculative hymns about breath, time, and the leftover of sacrifice.",
     body: [
@@ -141,6 +171,12 @@ export const texts: TextEntry[] = [
     iast: "saṃhitā brāhmaṇa āraṇyaka upaniṣad",
     kind: "layer",
     era: "c. 1200–300 BCE, overlapping layers",
+    plain:
+      "Each Veda has four parts. They move from chanting, to explaining the ritual, to reflecting on it, to asking who we are.",
+    next: {
+      slug: "upanishads",
+      why: "The last of the four parts, where the big questions come to the front.",
+    },
     summary:
       "Each Veda unfolds in four kinds of text: collected mantras, ritual explanation, forest reflection, and teachings on the innermost self.",
     body: [
@@ -166,6 +202,12 @@ export const texts: TextEntry[] = [
     iast: "upaniṣad",
     kind: "family",
     era: "principal texts c. 800–300 BCE; later Upanishads continue for centuries",
+    plain:
+      "Conversations between teachers and students about who we really are and what does not die.",
+    next: {
+      slug: "katha-upanishad",
+      why: "A good one to start with, because it tells a story.",
+    },
     summary:
       "Sitting-down-near-a-teacher texts that turn Vedic ritual toward the self, consciousness, and liberation. More than a hundred exist; about a dozen are called principal.",
     body: [
@@ -199,6 +241,12 @@ export const texts: TextEntry[] = [
     iast: "īśopaniṣad",
     kind: "upanishad",
     era: "late Vedic, often grouped with the earlier principal Upanishads",
+    plain:
+      "A tiny text about living fully in the world without grabbing at it.",
+    next: {
+      slug: "bhagavad-gita",
+      why: "A similar idea, worked out in a conversation about a very hard choice.",
+    },
     summary:
       "A very short Upanishad: the Lord indwells all that moves; enjoy by renouncing; knowledge and action are both needed.",
     body: [
@@ -230,6 +278,12 @@ export const texts: TextEntry[] = [
     iast: "kenopaniṣad",
     kind: "upanishad",
     era: "early principal Upanishad",
+    plain:
+      "Who is doing the thinking when you think? This short text says the answer is not a thing you can point to.",
+    next: {
+      slug: "isha-upanishad",
+      why: "Another very short text, this time about how to live.",
+    },
     summary:
       "Named from its first word, kena, “by whom?”: what power moves mind, breath, and speech, if those instruments cannot grasp their own source?",
     body: [
@@ -254,6 +308,12 @@ export const texts: TextEntry[] = [
     iast: "kaṭhopaniṣad",
     kind: "upanishad",
     era: "early to middle principal Upanishad",
+    plain:
+      "A boy meets Death, turns down every bribe, and asks what happens when a person dies.",
+    next: {
+      slug: "bhagavad-gita",
+      why: "Another conversation at a moment of crisis, with some of the same ideas.",
+    },
     summary:
       "Nachiketas bargains with Death and receives a teaching on the self, the chariot of the person, and the two paths of the pleasant and the good.",
     body: [
@@ -284,6 +344,12 @@ export const texts: TextEntry[] = [
     iast: "muṇḍakopaniṣad",
     kind: "upanishad",
     era: "principal Upanishad",
+    plain:
+      "There are two kinds of knowing, it says: learning about things, and knowing what never decays.",
+    next: {
+      slug: "vedanta",
+      why: "The thinkers who argued about what verses like these mean.",
+    },
     summary:
       "Distinguishes lower knowledge of rites and sciences from higher knowledge of the imperishable, and pictures two birds on one tree.",
     body: [
@@ -315,6 +381,12 @@ export const texts: TextEntry[] = [
     iast: "māṇḍūkyopaniṣad",
     kind: "upanishad",
     era: "principal Upanishad, relatively late among the early group",
+    plain:
+      "Twelve short verses on being awake, dreaming, sleeping deeply, and what is there through all three.",
+    next: {
+      slug: "vedanta",
+      why: "One branch of this school treats these verses as a foundation.",
+    },
     summary:
       "Twelve terse verses on Om and the four quarters of the self: waking, dream, deep sleep, and the fourth, turiya.",
     body: [
@@ -339,6 +411,12 @@ export const texts: TextEntry[] = [
     iast: "taittirīyopaniṣad",
     kind: "upanishad",
     era: "principal Upanishad",
+    plain:
+      "Advice to a student leaving school, followed by a search for the real self beneath body, breath and thought.",
+    next: {
+      slug: "katha-upanishad",
+      why: "The search for the self again, this time told as a story.",
+    },
     summary:
       "A Yajurveda teaching on education, the five sheaths of the person, and Brahman as existence, consciousness, and infinity.",
     body: [
@@ -369,6 +447,12 @@ export const texts: TextEntry[] = [
     iast: "chāndogyopaniṣad",
     kind: "upanishad",
     era: "early principal Upanishad",
+    plain:
+      "Stories and teachings, including a father showing his proud son that one reality lies behind many forms, and telling him: that you are.",
+    next: {
+      slug: "vedanta",
+      why: "The thinkers who read this father’s words in very different ways.",
+    },
     summary:
       "A long Samaveda Upanishad of stories and meditations, including Uddalaka’s teaching to Shvetaketu: Tat tvam asi, That you are.",
     body: [
@@ -399,6 +483,12 @@ export const texts: TextEntry[] = [
     iast: "bṛhadāraṇyakopaniṣad",
     kind: "upanishad",
     era: "early principal Upanishad",
+    plain:
+      "A teacher debates scholars at a king’s court, then tells his wife what wealth cannot buy.",
+    next: {
+      slug: "chandogya-upanishad",
+      why: "Another great early Upanishad, with a father teaching his son.",
+    },
     summary:
       "The Great Forest Upanishad: Yajnavalkya’s debates, the teaching “not this, not this,” and the saying Aham Brahmasmi, I am Brahman.",
     body: [
@@ -429,6 +519,12 @@ export const texts: TextEntry[] = [
     iast: "śvetāśvataropaniṣad",
     kind: "upanishad",
     era: "later principal Upanishad",
+    plain:
+      "An Upanishad that describes the highest reality as a personal God who can be known and loved.",
+    next: {
+      slug: "bhagavad-gita",
+      why: "It also brings a personal God, knowledge and practice together.",
+    },
     summary:
       "A theistic Upanishad: the Lord, Hara or Rudra, is the maker and inner ruler; devotion appears beside knowledge and yoga.",
     body: [
@@ -454,6 +550,12 @@ export const texts: TextEntry[] = [
     iast: "itihāsa",
     kind: "family",
     era: "long composition, roughly 400 BCE–400 CE",
+    plain:
+      "Two enormous stories about families, war and promises. They show how hard it is to do the right thing.",
+    next: {
+      slug: "ramayana",
+      why: "The shorter of the two, with an easier plot to follow.",
+    },
     summary:
       "The Ramayana and Mahabharata: vast story-cycles that carry dharma into courts, forests, wars, and ordinary kinship.",
     body: [
@@ -479,6 +581,12 @@ export const texts: TextEntry[] = [
     iast: "rāmāyaṇa",
     kind: "epic",
     era: "core composition in the last centuries BCE; later retellings continue",
+    plain:
+      "A prince accepts exile, his wife is taken, and he goes to war to bring her back. Keeping his word has a cost.",
+    next: {
+      slug: "mahabharata",
+      why: "The other great epic, where right and wrong are harder to tell apart.",
+    },
     summary:
       "Valmiki’s epic of Rama: exile, abduction of Sita, alliance, war, and the cost of keeping a word.",
     body: [
@@ -504,6 +612,12 @@ export const texts: TextEntry[] = [
     iast: "mahābhārata",
     kind: "epic",
     era: "long composition, roughly 400 BCE–400 CE",
+    plain:
+      "Cousins go to war over a kingdom, and every choice wounds someone. Many smaller stories are folded inside.",
+    next: {
+      slug: "bhagavad-gita",
+      why: "The most famous conversation inside this epic.",
+    },
     summary:
       "The longer epic: a war of cousins, a library of side-stories, and a sustained inquiry into dharma under pressure.",
     body: [
@@ -529,6 +643,12 @@ export const texts: TextEntry[] = [
     iast: "bhagavadgītā",
     kind: "gita",
     era: "often placed c. 2nd century BCE–2nd century CE, within the Mahabharata",
+    plain:
+      "A warrior does not want to fight his own family. Krishna, his guide, talks him through what to do, and why.",
+    next: {
+      slug: "yoga",
+      why: "The Gita uses the word yoga in many ways. Here it means training the mind.",
+    },
     summary:
       "A dialogue on the battlefield: Krishna teaches Arjuna how to act without clinging, and gathers karma, jnana, and bhakti into one path.",
     body: [
@@ -567,6 +687,12 @@ export const texts: TextEntry[] = [
     iast: "mahāpurāṇa",
     kind: "family",
     era: "mostly c. 300–1000 CE, with later layers",
+    plain:
+      "Big, popular collections of stories about gods, the universe, festivals and holy places, meant for a wide public.",
+    next: {
+      slug: "bhagavata-purana",
+      why: "One of the most loved, centered on Krishna.",
+    },
     summary:
       "Eighteen great Puranas: encyclopedias of cosmos, genealogy, sacred places, vows, and devotion, written for a wider public than the Vedic schools.",
     body: [
@@ -597,6 +723,12 @@ export const texts: TextEntry[] = [
     iast: "viṣṇupurāṇa",
     kind: "purana",
     era: "early centuries CE, with later additions",
+    plain:
+      "The story of the universe, with the god Vishnu holding it together.",
+    next: {
+      slug: "bhagavata-purana",
+      why: "A later Purana from the same tradition, with more focus on love.",
+    },
     summary:
       "A relatively systematic Purana of Vishnu: creation, cosmic time, royal genealogies, and the presence of the Lord in the world.",
     body: [
@@ -621,6 +753,12 @@ export const texts: TextEntry[] = [
     iast: "bhāgavatapurāṇa",
     kind: "purana",
     era: "c. 9th–10th century CE, drawing on older Krishna lore",
+    plain:
+      "Stories of Krishna as a playful child and as the beloved, told to show that love can be a path to God.",
+    next: {
+      slug: "shiva-purana",
+      why: "A different god at the center, and a very different mood.",
+    },
     summary:
       "The great Krishna Purana: creation, avatars, and an intense bhakti theology, especially in the tenth book’s life of Krishna.",
     body: [
@@ -645,6 +783,12 @@ export const texts: TextEntry[] = [
     iast: "śivapurāṇa",
     kind: "purana",
     era: "medieval compilation with older Shaiva materials",
+    plain:
+      "Stories of Shiva, who is both a hermit and a husband, both destroyer and refuge.",
+    next: {
+      slug: "markandeya-purana",
+      why: "Here the highest power is a Goddess.",
+    },
     summary:
       "A Shaiva Purana of Shiva’s forms, myths, vows, and the claim that the fierce and the gracious Lord are one.",
     body: [
@@ -669,6 +813,12 @@ export const texts: TextEntry[] = [
     iast: "mārkaṇḍeyapurāṇa",
     kind: "purana",
     era: "early to middle first millennium CE; Devi Mahatmya often dated later within it",
+    plain:
+      "Best known for its praise of the great Goddess, whose power rescues the world.",
+    next: {
+      slug: "samkhya",
+      why: "A school whose idea of nature some Goddess traditions later reread.",
+    },
     summary:
       "A Purana famous for the Devi Mahatmya, in which the Goddess is praised as the supreme power who restores the worlds.",
     body: [
@@ -693,6 +843,12 @@ export const texts: TextEntry[] = [
     iast: "ṣaḍdarśana",
     kind: "family",
     era: "sutra texts mostly c. 2nd century BCE–5th century CE; commentaries continue much later",
+    plain:
+      "Six schools of thought, each with its own way of asking what is real, how we know it, and how to be free.",
+    next: {
+      slug: "yoga",
+      why: "The most familiar name of the six, though it may not be what you expect.",
+    },
     summary:
       "Six classical schools that accept Vedic authority in some form: Nyaya, Vaisheshika, Samkhya, Yoga, Mimamsa, and Vedanta.",
     body: [
@@ -717,6 +873,12 @@ export const texts: TextEntry[] = [
     iast: "nyāya",
     kind: "darshana",
     era: "Nyaya Sutras c. 2nd century CE; rich later logic",
+    plain:
+      "The school of logic. It asks how you know something is true, and how to argue fairly.",
+    next: {
+      slug: "buddhism",
+      why: "Rivals who debated knowledge with these logicians.",
+    },
     summary:
       "The school of logic and debate: how to know truly, how to argue fairly, and how right knowledge loosens suffering.",
     body: [
@@ -741,6 +903,12 @@ export const texts: TextEntry[] = [
     iast: "vaiśeṣika",
     kind: "darshana",
     era: "early centuries CE for the sutras; older roots likely",
+    plain:
+      "A school that tried to list the basic kinds of things that exist, down to atoms.",
+    next: {
+      slug: "nyaya",
+      why: "Its partner school, which asks how we know any of it.",
+    },
     summary:
       "The school of distinction: a realist inventory of substances, qualities, motions, universals, and atoms.",
     body: [
@@ -765,6 +933,12 @@ export const texts: TextEntry[] = [
     iast: "sāṃkhya",
     kind: "darshana",
     era: "classical form by the early centuries CE; older roots in Upanishads and epic",
+    plain:
+      "A school that divides everything in two: nature, which moves and changes, and awareness, which only watches.",
+    next: {
+      slug: "yoga",
+      why: "A similar picture, turned into a practice.",
+    },
     summary:
       "The school of enumeration: two principles, purusha and prakriti, and liberation as seeing that consciousness is not the busy world of nature.",
     body: [
@@ -790,6 +964,12 @@ export const texts: TextEntry[] = [
     iast: "yogadarśana",
     kind: "darshana",
     era: "Yoga Sutras of Patanjali, early centuries CE",
+    plain:
+      "Training the mind to become still. The postures most people know are only one part of eight.",
+    next: {
+      slug: "buddhism",
+      why: "Another Indian path that trains the mind, with a different view of the self.",
+    },
     summary:
       "The school of practice: stilling the movements of mind so that the seer rests in its own nature.",
     body: [
@@ -820,6 +1000,12 @@ export const texts: TextEntry[] = [
     iast: "mīmāṃsā",
     kind: "darshana",
     era: "Mimamsa Sutras c. 3rd–1st century BCE; major commentaries later",
+    plain:
+      "A school that reads the Vedas as instructions, and works out exactly what they ask people to do.",
+    next: {
+      slug: "vedanta",
+      why: "The school that answers: the Vedas are also about knowing.",
+    },
     summary:
       "The school of Vedic interpretation: dharma is known from injunction, and the Veda is a reliable command to act.",
     body: [
@@ -844,6 +1030,12 @@ export const texts: TextEntry[] = [
     iast: "vedānta",
     kind: "darshana",
     era: "Brahma Sutras early centuries CE; great commentaries from Shankara onward",
+    plain:
+      "Thinkers who share the same root texts but disagree on what they mean. Are you and the ultimate reality the same?",
+    next: {
+      slug: "buddhism",
+      why: "A tradition that denies there is a permanent self at all.",
+    },
     summary:
       "The end of the Veda: schools that read the Upanishads, Gita, and Brahma Sutras as teaching the nature of Brahman, the self, and liberation.",
     body: [
@@ -875,6 +1067,12 @@ export const texts: TextEntry[] = [
     iast: "bauddha darśana",
     kind: "related",
     era: "Buddha c. 5th century BCE; philosophical schools for the next millennium and beyond",
+    plain:
+      "The Buddha taught that suffering has a cause and can end, and that there is no permanent self to hold on to.",
+    next: {
+      slug: "jainism",
+      why: "Another path from the same period, which does believe in souls.",
+    },
     summary:
       "A related Indian path that rejects Vedic authority, analyzes suffering and no-self, and becomes a major partner in classical debate.",
     body: [
@@ -899,6 +1097,12 @@ export const texts: TextEntry[] = [
     iast: "jaina darśana",
     kind: "related",
     era: "Mahavira, contemporary with the Buddha; classical Jain philosophy thereafter",
+    plain:
+      "A path built on not harming living beings, and on the idea that no single viewpoint holds the whole truth.",
+    next: {
+      slug: "carvaka",
+      why: "The skeptics, who doubted karma and an afterlife.",
+    },
     summary:
       "A related path of radical non-harm, many-sided truth, and liberation of the jiva from karmic matter.",
     body: [
@@ -923,6 +1127,12 @@ export const texts: TextEntry[] = [
     iast: "cārvāka",
     kind: "related",
     era: "known mainly through opponents’ reports; classical period",
+    plain:
+      "The skeptics. Trust what you can perceive, they said, and doubt the talk of another life.",
+    next: {
+      slug: "nyaya",
+      why: "The logicians, who had to defend knowing things we cannot see.",
+    },
     summary:
       "The materialist critique: trust perception, doubt unseen karma and afterlife, and take this life as the field of meaning.",
     body: [
@@ -943,15 +1153,3 @@ export const texts: TextEntry[] = [
 ];
 
 export const textBySlug = Object.fromEntries(texts.map((text) => [text.slug, text]));
-
-export const textKinds: { kind: TextEntry["kind"]; label: string }[] = [
-  { kind: "family", label: "Families" },
-  { kind: "veda", label: "Vedas" },
-  { kind: "layer", label: "Vedic layers" },
-  { kind: "upanishad", label: "Upanishads" },
-  { kind: "epic", label: "Epics" },
-  { kind: "gita", label: "Gita" },
-  { kind: "purana", label: "Puranas" },
-  { kind: "darshana", label: "Darshanas" },
-  { kind: "related", label: "Related schools" },
-];

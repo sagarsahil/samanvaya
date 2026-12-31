@@ -9,11 +9,13 @@ export const githubRepoUrl = "https://github.com/sagarsahil/samanvaya";
 export const gitaVerseUrl = "https://www.gitaverseofday.com";
 
 export const navItems = [
-  { href: "/", label: "Start" },
-  { href: "/map/", label: "Map" },
+  { href: "/start/", label: "Start here" },
   { href: "/journeys/", label: "Journeys" },
   { href: "/texts/", label: "Texts" },
-  { href: "/timeline/", label: "Timeline" },
-  { href: "/glossary/", label: "Glossary" },
-  { href: "/about/", label: "About" },
+] as const;
+
+export const exploreItems = [
+  { href: "/map/", label: "Map", note: "See how everything connects" },
+  { href: "/timeline/", label: "Timeline", note: "See what came when" },
+  { href: "/glossary/", label: "Glossary", note: "Look up a word" },
 ] as const;
